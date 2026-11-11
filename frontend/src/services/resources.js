@@ -1,0 +1,5 @@
+import {request} from './api'; import {courses,faculty,sections,rooms,slots,schedule,notifications} from '@/mocks/data';
+const make=(path,data)=>({list:()=>request(path,{mock:data}),create:(item)=>request(path,{method:'POST',body:item,mock:{...item,id:crypto.randomUUID()}}),update:(id,item)=>request(`${path}/${id}`,{method:'PUT',body:item,mock:{...item,id}}),remove:(id)=>request(`${path}/${id}`,{method:'DELETE',mock:{id}})});
+export const courseService=make('/courses',courses), facultyService=make('/faculty',faculty), sectionService=make('/sections',sections), roomService=make('/rooms',rooms), timeslotService=make('/timeslots',slots);
+export const timetableService={get:()=>request('/timetable?view=section&id=s3',{mock:schedule}),generate:()=>request('/timetable/generate',{method:'POST',mock:{conflicts:3,resolved:3,satisfaction:96,utilization:78,time:'4.8s'}}),validate:()=>request('/timetable/validate',{method:'POST',mock:{valid:true}})};
+export const notificationService={list:()=>request('/notifications',{mock:notifications})};

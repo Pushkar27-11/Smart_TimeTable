@@ -1,0 +1,3 @@
+import {createContext,useContext,useEffect,useState} from 'react';
+const C=createContext(); export const useApp=()=>useContext(C);
+export function AppProvider({children}){const [user,setUser]=useState(()=>JSON.parse(localStorage.getItem('sto-user')||'null'));const [dark,setDark]=useState(()=>localStorage.getItem('sto-dark')==='true'); const [notes,setNotes]=useState([]);useEffect(()=>document.documentElement.classList.toggle('dark',dark),[dark]);useEffect(()=>localStorage.setItem('sto-dark',dark),[dark]);const login=u=>{setUser(u);localStorage.setItem('sto-user',JSON.stringify(u))};const logout=()=>{setUser(null);localStorage.removeItem('sto-user')};return <C.Provider value={{user,login,logout,dark,setDark,notes,setNotes}}>{children}</C.Provider>}
