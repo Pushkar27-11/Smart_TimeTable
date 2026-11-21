@@ -1,4 +1,4 @@
-# Smart Timetable and Room Optimizer
+.\# Smart Timetable and Room Optimizer
 
 Frontend-only prototype for the Bangalore Institute of Technology AI & ML department. It provides role-based Admin, Faculty and Student demo workspaces using realistic mock data and a replaceable FastAPI-ready REST service layer.
 
