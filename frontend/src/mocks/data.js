@@ -7,8 +7,8 @@ export const slots=[['08:00','09:00'],['09:00','10:00'],['10:30','11:30'],['11:3
 export const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const byCode=Object.fromEntries(courses.map(c=>[c.code,c])); const entry=(day,slot,code,room='MB717')=>({id:`${day}-${slot}-${code}`,day,slot,course:byCode[code],section:'Class 717',room,faculty:byCode[code].faculty,conflict:false});
 export const schedule=[
- // Monday: classes end at 16:30; the final 16:30–17:30 period is free.
- entry('Monday',0,'BCS501'),entry('Monday',1,'BAI503'),entry('Monday',2,'BCS501'),entry('Monday',3,'BCS515C'),entry('Monday',4,'BAI503'),entry('Monday',5,'BCS501'),
+ // Monday: classes run only from 10:30 until 16:30; morning and final periods are free.
+ entry('Monday',2,'BCS501'),entry('Monday',3,'BCS515C'),entry('Monday',4,'BAI503'),entry('Monday',5,'BCS501'),entry('Monday',6,'BAI503'),
  // Tuesday: ML lab is in 721A/721B until 10:00; classes end at 13:30.
  entry('Tuesday',0,'BAIL504','721A'),entry('Tuesday',1,'BAIL504','721B'),entry('Tuesday',2,'BCS502'),entry('Tuesday',3,'BCS515C'),entry('Tuesday',4,'BRMK507'),
  // Wednesday: scheduled only through 13:30, then Minor Project in the afternoon.
