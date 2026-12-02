@@ -1,0 +1,2 @@
+/* Role-based timetable colours: all subjects for Admin/Student; owned subjects for Faculty. */
+.timetable-cell.all-subjects-blue{background:#dbeafe;color:#1e3a8a}.timetable-cell.faculty-green{background:#dcfce7;color:#166534}.drawer em.all-subjects-blue{background:#dbeafe;color:#1e3a8a}.drawer em.faculty-green{background:#dcfce7;color:#166534}.faculty-schedule-note{margin:12px 0 0;color:#166534;font-size:12px;font-weight:700}
